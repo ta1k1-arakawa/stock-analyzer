@@ -1,17 +1,9 @@
 name: Daily Stock AI Prediction
 
 on:
-  # 主な起動は外部スケジューラ (Muse の cron) が平日 16:07 JST に
-  # workflow_dispatch API を叩く形に移した。
-  # GitHub の schedule は時刻保証がなく、実測で 5〜10 時間遅れるため、
-  # ここでは保険としてだけ残す (16:07 本命 + 19:07 再試行)。
-  # predict.py 側に「同じデータ日付は処理済み」ガードがあるので、
-  # 起動が重なっても通知・記録は二重にならない。
-  schedule:
-    - cron: '7 16 * * 1-5'
-      timezone: "Asia/Tokyo"
-    - cron: '7 19 * * 1-5'
-      timezone: "Asia/Tokyo"
+  # 起動は外部スケジューラ (Muse の cron) が平日 16:07 JST に
+  # workflow_dispatch API を叩く形のみ。GitHub の schedule は
+  # 2026-12-17 にユーザーの指示で削除した (勝手に実行しない)。
 
   # 手動実行 / 外部スケジューラからの起動
   workflow_dispatch:
